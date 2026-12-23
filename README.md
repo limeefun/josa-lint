@@ -1,5 +1,10 @@
 # josa-lint
 
+[![npm](https://img.shields.io/npm/v/josa-lint)](https://www.npmjs.com/package/josa-lint)
+[![CI](https://github.com/smileowl50-jpg/josa-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/smileowl50-jpg/josa-lint/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/josa-lint)](LICENSE)
+
+
 한국어 i18n 조사 린터. 변수 뒤에 고정된 조사가 붙어 실제 값에 따라
 틀려지는 한국어 UI 문구를 CI에서 잡습니다.
 
