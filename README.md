@@ -23,8 +23,9 @@
 ```bash
 npx josa-lint locales/ko.json
 npx josa-lint locales/ko.yml     # YAML도 지원
+npx josa-lint locales/ko.po      # gettext PO 검사
 npx josa-lint locales/            # 폴더 재귀 검사
-npx josa-lint --fix locales/      # 허용형 표기로 자동 수정
+npx josa-lint --fix locales/ko.json  # 허용형 표기로 자동 수정 (JSON/YAML)
 npx josa-lint --format json locales/ko.json
 ```
 
@@ -36,6 +37,12 @@ locales/ko.json  greeting
 
 종료 코드: `0` 문제 없음, `1` 문제 발견, `2` 실행 오류.
 GitHub Actions, pre-commit 등 CI 게이트로 바로 쓸 수 있습니다.
+
+PO 파일은 UTF-8의 `msgstr` 및 `msgstr[n]` 문자열을 검사합니다.
+여러 줄 번역과 `msgctxt`를 지원하며 주석, 원문, 빈 번역 및 헤더는 검사하지 않습니다.
+PO 자동 수정은 아직 지원하지 않습니다. PO가 검사 대상에 포함된 상태에서
+`--fix`를 지정하면 파일 변경 없이 종료 코드 2를 반환합니다.
+일반적인 C 스타일 이스케이프를 지원합니다.
 
 ### GitHub Action으로 쓰기
 
@@ -94,7 +101,8 @@ export default [josaLint.configs.recommended];
 ## 로드맵
 
 - [x] YAML 지원
-- [ ] PO, Android `strings.xml`, iOS `.strings`, XLIFF 지원
+- [x] PO 검사 지원 (자동 수정 제외)
+- [ ] Android `strings.xml`, iOS `.strings`, XLIFF 지원
 - [x] ESLint 플러그인 — 소스 코드 속 한국어 문자열 검사 (`` `${name}은` ``)
 - [ ] SARIF 출력 (GitHub code scanning 연동)
 - [ ] 말투 일관성 검사 (합니다체/해요체 혼용)
