@@ -72,11 +72,25 @@ fixText("{name}은 {item}를 선택했습니다");
 // "{name}은(는) {item}을(를) 선택했습니다"
 ```
 
+## ESLint 플러그인
+
+소스 코드 속 한국어 문자열도 검사할 수 있습니다.
+
+```js
+// eslint.config.js
+import josaLint from "josa-lint/eslint";
+
+export default [josaLint.configs.recommended];
+```
+
+`` `${name}은 환영합니다` `` 같은 템플릿 리터럴과 `"{item}를 삭제"`
+같은 문자열을 잡아줍니다.
+
 ## 로드맵
 
 - [x] YAML 지원
 - [ ] PO, Android `strings.xml`, iOS `.strings`, XLIFF 지원
-- [ ] ESLint 플러그인 — 소스 코드 속 한국어 문자열 검사 (`` `${name}은` ``)
+- [x] ESLint 플러그인 — 소스 코드 속 한국어 문자열 검사 (`` `${name}은` ``)
 - [ ] SARIF 출력 (GitHub code scanning 연동)
 - [ ] 말투 일관성 검사 (합니다체/해요체 혼용)
 - [ ] VS Code 확장

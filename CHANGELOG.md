@@ -4,6 +4,7 @@
 
 - YAML 번역 파일(.yml/.yaml) 검사와 `--fix` 지원
 - GitHub Action(`action.yml`) 추가
+- ESLint 플러그인(`josa-lint/eslint`) 추가
 
 ## 0.1.0 (2026-12-23)
 

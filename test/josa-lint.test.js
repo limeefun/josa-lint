@@ -93,3 +93,25 @@ notice: |
   const findings = lintObject(parsed);
   assert.equal(findings.length, 3);
 });
+
+import plugin from "../src/eslint.js";
+
+test("eslint rule flags template literals and strings", () => {
+  const reports = [];
+  const context = { report: (r) => reports.push(r) };
+  const visitors = plugin.rules["no-fixed-josa"].create(context);
+  visitors.TemplateLiteral({
+    type: "TemplateLiteral",
+    quasis: [
+      { value: { cooked: "", raw: "" } },
+      { value: { cooked: "은 환영합니다", raw: "은 환영합니다" } },
+    ],
+    expressions: [{ type: "Identifier", name: "name" }],
+  });
+  visitors.Literal({ type: "Literal", value: "{item}를 삭제", raw: '"{item}를 삭제"' });
+  visitors.Literal({ type: "Literal", value: "문제 없는 문장", raw: '"문제 없는 문장"' });
+  visitors.Literal({ type: "Literal", value: "hello world", raw: '"hello world"' });
+  assert.equal(reports.length, 2);
+  assert.match(reports[0].message, /받침/);
+  assert.equal(plugin.configs.recommended.rules["josa-lint/no-fixed-josa"], "warn");
+});
