@@ -1,0 +1,44 @@
+{
+  "bin": {
+    "josa-lint": "bin/josa-lint.js"
+  },
+  "description": "한국어 i18n 조사 린터 — 변수 뒤 고정 조사({name}은)처럼 실제 값에 따라 틀려지는 한국어 UI 문구를 CI에서 잡습니다.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "i18n",
+    "korean",
+    "hangul",
+    "josa",
+    "linter",
+    "localization",
+    "ko"
+  ],
+  "license": "MIT",
+  "name": "josa-lint",
+  "scripts": {
+    "demo": "node bin/josa-lint.js examples/ko.json; true",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "author": "smileowl50-jpg",
+  "homepage": "https://github.com/smileowl50-jpg/josa-lint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smileowl50-jpg/josa-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/smileowl50-jpg/josa-lint/issues"
+  }
+}
