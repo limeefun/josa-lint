@@ -1,3 +1,5 @@
+export { parseYaml } from "./yaml.js";
+
 // josa-lint core rules.
 //
 // The problem: in Korean UI strings, a particle (조사) right after a

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, statSync, readdirSync } from "node:fs";
 import { join, extname } from "node:path";
-import { lintObject, fixObject } from "../src/index.js";
+import { lintObject, fixObject, fixText, parseYaml } from "../src/index.js";
 
 const args = process.argv.slice(2);
 const options = { format: "text", fix: false };
@@ -19,7 +19,7 @@ for (let i = 0; i < args.length; i++) {
   josa-lint [--fix] [--format text|json] <파일 또는 폴더...>
 
 예:
-  npx josa-lint locales/ko.json
+  npx josa-lint locales/ko.json\n  npx josa-lint locales/ko.yml
   npx josa-lint --fix locales/
   npx josa-lint --format json locales/ko.json
 
@@ -33,14 +33,14 @@ if (paths.length === 0) {
   process.exit(2);
 }
 
-function collectJsonFiles(path, out = []) {
+function collectLocaleFiles(path, out = []) {
   const stat = statSync(path);
   if (stat.isDirectory()) {
     for (const entry of readdirSync(path)) {
       if (entry === "node_modules" || entry.startsWith(".")) continue;
-      collectJsonFiles(join(path, entry), out);
+      collectLocaleFiles(join(path, entry), out);
     }
-  } else if (extname(path) === ".json") {
+  } else if ([".json", ".yml", ".yaml"].includes(extname(path))) {
     out.push(path);
   }
   return out;
@@ -48,7 +48,7 @@ function collectJsonFiles(path, out = []) {
 
 let files;
 try {
-  files = paths.flatMap((path) => collectJsonFiles(path));
+  files = paths.flatMap((path) => collectLocaleFiles(path));
 } catch (error) {
   console.error(`오류: ${error.message}`);
   process.exit(2);
@@ -58,17 +58,24 @@ const report = [];
 let fixedCount = 0;
 
 for (const file of files) {
+  const raw = readFileSync(file, "utf8");
+  const isYaml = extname(file) !== ".json";
   let parsed;
   try {
-    parsed = JSON.parse(readFileSync(file, "utf8"));
+    parsed = isYaml ? parseYaml(raw) : JSON.parse(raw);
   } catch (error) {
-    console.error(`오류: ${file} JSON 파싱 실패 — ${error.message}`);
+    console.error(`오류: ${file} 파싱 실패 — ${error.message}`);
     process.exit(2);
   }
   const findings = lintObject(parsed);
   for (const finding of findings) report.push({ file, ...finding });
   if (options.fix && findings.length > 0) {
-    writeFileSync(file, JSON.stringify(fixObject(parsed), null, 2) + "\n");
+    if (isYaml) {
+      // Fix in place line by line to preserve YAML formatting/comments.
+      writeFileSync(file, raw.split("\n").map((line) => fixText(line)).join("\n"));
+    } else {
+      writeFileSync(file, JSON.stringify(fixObject(parsed), null, 2) + "\n");
+    }
     fixedCount += findings.length;
   }
 }

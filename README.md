@@ -17,6 +17,7 @@
 
 ```bash
 npx josa-lint locales/ko.json
+npx josa-lint locales/ko.yml     # YAML도 지원
 npx josa-lint locales/            # 폴더 재귀 검사
 npx josa-lint --fix locales/      # 허용형 표기로 자동 수정
 npx josa-lint --format json locales/ko.json
@@ -30,6 +31,14 @@ locales/ko.json  greeting
 
 종료 코드: `0` 문제 없음, `1` 문제 발견, `2` 실행 오류.
 GitHub Actions, pre-commit 등 CI 게이트로 바로 쓸 수 있습니다.
+
+### GitHub Action으로 쓰기
+
+```yaml
+- uses: smileowl50-jpg/josa-lint@main
+  with:
+    paths: locales/
+```
 
 ## 검사 규칙
 
@@ -65,7 +74,8 @@ fixText("{name}은 {item}를 선택했습니다");
 
 ## 로드맵
 
-- [ ] YAML, PO, Android `strings.xml`, iOS `.strings`, XLIFF 지원
+- [x] YAML 지원
+- [ ] PO, Android `strings.xml`, iOS `.strings`, XLIFF 지원
 - [ ] ESLint 플러그인 — 소스 코드 속 한국어 문자열 검사 (`` `${name}은` ``)
 - [ ] SARIF 출력 (GitHub code scanning 연동)
 - [ ] 말투 일관성 검사 (합니다체/해요체 혼용)

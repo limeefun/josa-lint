@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 미공개
+
+- YAML 번역 파일(.yml/.yaml) 검사와 `--fix` 지원
+- GitHub Action(`action.yml`) 추가
+
 ## 0.1.0 (2026-12-23)
 
 - JSON 번역 파일 검사 CLI

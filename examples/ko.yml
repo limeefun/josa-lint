@@ -1,0 +1,11 @@
+greeting:
+  welcome: "{name}은 환영합니다"
+  bye: "{name}님, 다음에 또 만나요"
+cart:
+  items: "{count}개가 담겼습니다"
+  selected: "3가 선택되었습니다"
+messages:
+  - "{item}를 삭제할까요?"
+  - "문제 없는 문장입니다"
+notice: |
+  {file}이 업로드되었습니다

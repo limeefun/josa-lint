@@ -1,0 +1,28 @@
+name: josa-lint
+description: 한국어 i18n 조사 린터 — 변수 뒤 고정 조사({name}은)를 CI에서 잡습니다.
+author: smileowl50-jpg
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  paths:
+    description: 검사할 파일 또는 폴더 (공백으로 구분)
+    required: false
+    default: "."
+  fix:
+    description: 허용형 표기(은(는) 등)로 자동 수정할지 여부
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      run: |
+        if [ "${{ inputs.fix }}" = "true" ]; then
+          node "${{ github.action_path }}/bin/josa-lint.js" --fix ${{ inputs.paths }}
+        else
+          node "${{ github.action_path }}/bin/josa-lint.js" ${{ inputs.paths }}
+        fi

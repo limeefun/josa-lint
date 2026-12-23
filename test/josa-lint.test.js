@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lintText, lintObject, fixText, numberBatchim } from "../src/index.js";
+import { lintText, lintObject, fixText, numberBatchim, parseYaml } from "../src/index.js";
 
 test("flags a fixed particle after a placeholder", () => {
   const findings = lintText("{name}은 회의에 참석했습니다");
@@ -73,4 +73,23 @@ test("fixText rewrites to the tolerance form", () => {
   );
   assert.equal(fixText("3가 선택되었습니다"), "3이 선택되었습니다");
   assert.equal(fixText("문제 없는 문장입니다"), "문제 없는 문장입니다");
+});
+
+test("parseYaml reads nested locale YAML", () => {
+  const parsed = parseYaml(`
+greeting:
+  welcome: "{name}은 환영합니다"
+  count: 3
+messages:
+  - "{item}를 삭제할까요?"
+  - plain text
+notice: |
+  {file}이 업로드되었습니다
+`);
+  assert.equal(parsed.greeting.welcome, "{name}은 환영합니다");
+  assert.equal(parsed.greeting.count, 3);
+  assert.equal(parsed.messages[0], "{item}를 삭제할까요?");
+  assert.equal(parsed.notice, "{file}이 업로드되었습니다");
+  const findings = lintObject(parsed);
+  assert.equal(findings.length, 3);
 });
